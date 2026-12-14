@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Network Intrusion Detection System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 22px 30px;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin-top: 7px;
+        }
+
+        nav {
+            background: #1e293b;
+            padding: 14px 30px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            font-size: 14px;
+        }
+
+        .container {
+            padding: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .section-title {
+            margin: 25px 0 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0000000d;
+            border-left: 5px solid #2563eb;
+        }
+
+        .card h3 {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .card h2 {
+            margin-top: 12px;
+            font-size: 30px;
+        }
+
+        .danger {
+            border-left-color: #dc2626;
+        }
+
+        .success {
+            border-left-color: #16a34a;
+        }
+
+        .warning {
+            border-left-color: #f59e0b;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            margin-top: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #0000000d;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            display: block;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: #eff6ff;
+            border-radius: 6px;
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #e2e8f0;
+        }
+
+        .attack {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .normal {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            background: #0f172a;
+            color: white;
+            padding: 18px;
+            margin-top: 35px;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Network Intrusion Detection System</h1>
+    <p>Machine Learning-Based Network Security Monitoring Dashboard</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#upload">Upload Dataset</a>
+    <a href="#results">Detection Results</a>
+    <a href="#about">About Project</a>
+</nav>
+
+<div class="container">
+
+    <!-- Dashboard -->
+    <section id="dashboard">
+        <h2 class="section-title">System Dashboard</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Records</h3>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="card success">
+                <h3>Normal Traffic</h3>
+                <h2 id="normalCount">0</h2>
+            </div>
+
+            <div class="card danger">
+                <h3>Detected Attacks</h3>
+                <h2 id="attackCount">0</h2>
+            </div>
+
+            <div class="card warning">
+                <h3>System Status</h3>
+                <h2 style="font-size:22px;">Ready</h2>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dataset Upload -->
+    <section id="upload" class="panel">
+        <h2>Upload Network Dataset</h2>
+        <p>Upload a CSV file containing network traffic records for analysis.</p>
+
+        <form id="uploadForm">
+            <input type="file" id="dataset" accept=".csv" required>
+            <button type="submit">Analyse Network Traffic</button>
+        </form>
+
+        <div class="result" id="message"></div>
+    </section>
+
+    <!-- Detection Results -->
+    <section id="results" class="panel">
+        <h2>Intrusion Detection Results</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Record</th>
+                    <th>Prediction</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultsTable">
+                <tr>
+                    <td colspan="3">No analysis performed yet.</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="panel">
+        <h2>About the Project</h2>
+        <p style="margin-top:12px; line-height:1.7;">
+            This project uses Machine Learning algorithms to identify
+            suspicious network traffic and detect potential cyber attacks.
+            The system analyses network traffic data and classifies it
+            as normal or malicious.
+        </p>
+
+        <h3 style="margin-top:18px;">Technologies Used</h3>
+        <p style="margin-top:10px;">
+            Python | Machine Learning | Random Forest |
+            Flask | HTML | CSS | JavaScript
+        </p>
+    </section>
+
+</div>
+
+<footer>
+    <p>Machine Learning-Based Network Intrusion Detection System</p>
+    <p>Academic Project</p>
+</footer>
+
+<script>
+    const form = document.getElementById("uploadForm");
+
+    form.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const file = document.getElementById("dataset").files[0];
+        const message = document.getElementById("message");
+
+        if (!file) {
+            alert("Please select a CSV file.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        message.style.display = "block";
+        message.textContent = "Analysing dataset...";
+
+        try {
+            // Sends the CSV file to the Flask backend.
+            const response = await fetch("/predict", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Analysis failed.");
+            }
+
+            document.getElementById("total").textContent =
+                data.total_records;
+
+            document.getElementById("normalCount").textContent =
+                data.normal_count;
+
+            document.getElementById("attackCount").textContent =
+                data.attack_count;
+
+            const table = document.getElementById("resultsTable");
+            table.innerHTML = "";
+
+            data.results.forEach((item, index) => {
+                const isAttack = item.prediction.toLowerCase() !== "normal";
+
+                const row = document.createElement("tr");
+
+                [index + 1, item.prediction,
+                    isAttack ? "Attack Detected" : "Normal Traffic"
+                ].forEach((value, cellIndex) => {
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+
+                    if (cellIndex === 2) {
+                        cell.className = isAttack ? "attack" : "normal";
+                    }
+
+                    row.appendChild(cell);
+                });
+
+                table.appendChild(row);
+            });
+
+            message.textContent = "Analysis completed successfully.";
+
+        } catch (error) {
+            message.textContent =
+                "Error: " + error.message +
+                " Make sure the Flask backend is running.";
+        }
+    });
+</script>
+
+</body>
+</html>
